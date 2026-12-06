@@ -40,7 +40,7 @@ export const ja: Dictionary = {
   hero: {
     eyebrow: 'TOKYO · FRONTEND / PRODUCT ENGINEER',
     headline: ['つくって、試して、', '届ける。'],
-    role: '田所 佑樹 — Frontend Engineer',
+    role: '田所 佑基 — Frontend Engineer',
     description: [
       'Next.js / TypeScript を軸に、課金・リアルタイム通信を含むライブ配信サービスの機能開発に取り組んでいます。',
       '課題を調べ、設計し、実装と検証まで進めることが得意です。',
