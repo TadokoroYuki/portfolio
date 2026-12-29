@@ -1,98 +1,34 @@
-# アクセシビリティチェックリスト
+# アクセシビリティの回帰確認
 
-このドキュメントは、ポートフォリオサイトのアクセシビリティを確認するためのチェックリストです。
+両言語のトップと事例ページを確認する。自動検査の結果、実機での確認、読み上げソフトでの確認は分けて記録する。
 
-## 実装済みの項目 ✅
+## 自動検査
 
-### キーボードナビゲーション
-- [x] すべてのインタラクティブ要素がキーボードでアクセス可能
-- [x] フォーカス表示が明確（青い outline が表示される）
-- [x] スキップリンクの実装（Tab キーでメインコンテンツへジャンプ可能）
+[準備手順](../README.md) に従ってビルドし、`npm run test:e2e` を実行する。Chromium系とWebKitで、PCとスマホの設定を使う。
 
-### スタイリング
-- [x] `prefers-reduced-motion` への対応（アニメーションを減らす設定に対応）
-- [x] ダークモード対応
+- [操作のテスト](../tests/e2e/portfolio.spec.ts) では、スキップリンク、メニュー、開閉、絞り込み、コピーの成否、テーマ、言語切替、操作例を確認する。axe-coreでWCAGのA・AAに関連する規則も検査する。
+- [ルートのテスト](../tests/e2e/routes.spec.ts) では、文書言語、見出し、ID重複、アンカー、ARIA参照、画面幅、挿絵の代替テキスト、テーマの切り替えと再読込、高密度画面でのSVG読み込みとレイアウトの安定性、スクリプト無効時の主要な経路を確認する。
 
-### セマンティックHTML
-- [x] `<main>` 要素の使用
-- [x] `<section>` 要素による適切な区分け
-- [x] 見出し階層の適切な使用（h1, h2, h3）
+## キーボードで確かめる手順
 
-### SEO対策
-- [x] メタタグの設定（title, description, keywords）
-- [x] Open Graph 対応
-- [x] lang属性の設定（日本語）
+| 操作 | 期待する動作 |
+| --- | --- |
+| 新規表示でTab、Enter、Tab | スキップリンク全体がヘッダーの前面に表示され、本文に移動し、最初の本文リンクに進む |
+| モバイルメニューでEnterまたはSpace、Tab、Escape | メニューが開き、リンクへ進める。閉じるとボタンに戻り、閉じた項目にTabで入らない |
+| メニューで「スキル」を選んでTab | 目的のセクションがヘッダーの下に見え、目次から操作できる |
+| 分野の見出しでEnter、絞り込みでSpace | 展開対象と件数が分かり、絞り込みを解除するとすべての状態が戻る |
+| 事例の操作例で矢印キー | ラジオの選択と出力が変わり、フォーカスが失われない |
+| メールコピーを拒否した環境で操作 | 表示中のアドレスと手動コピーの案内が読める。メールの送信は不要 |
+| `/ja?evidence=public#skills-frontend` で言語切替 | 同じ分野が開き、ヘッダーに重ならず、絞り込みを維持する |
 
-## ユーザーが確認・対応すべき項目 📋
+WebKitのTab順はホスト側のキーボード設定に左右される。テスト内でフォーカスを直接指定する場合と、キーだけで到達できた場合を区別する。
 
-### 画像のアクセシビリティ
+## 視覚と読み上げの手動確認
 
-#### プロフィール画像
-- [ ] プロフィール画像を追加する場合、適切な alt 属性を設定
-  - 例: `alt="田所ユキのプロフィール写真"`
+- [ ] 320px相当、横向き、文字の拡大で操作対象と説明が切れず、水平スクロールが発生しない。
+- [ ] ライト、ダーク、強制配色で現在位置とフォーカスが分かる。スキルの状態は色を見分けなくても読める。
+- [ ] 「視差効果を減らす」などの環境設定でスムーズスクロールが停止する。
+- [ ] VoiceOverやNVDAで、文書の言語、見出しの順番、各リンクの目的、ラジオの選択と通知を確認する。装飾用の絵に同じ説明が繰り返されない。
+- [ ] 実機でタッチ操作、ノッチ周囲の余白、メニューの開閉、回転後の表示を確認する。
 
-#### プロジェクト画像
-- [ ] プロジェクトのスクリーンショットを追加する場合、説明的な alt 属性を設定
-  - 例: `alt="ポートフォリオサイトのトップページ"`
-  - 装飾的な画像の場合: `alt=""` （空文字列）
-
-### カラーコントラスト
-- [ ] カラーコントラスト比を確認（WCAG AA基準: 4.5:1以上）
-  - 推奨ツール: [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
-  - 現在のカラースキームを確認:
-    - ライトモード: テキスト #171717 / 背景 #ffffff
-    - ダークモード: テキスト #ededed / 背景 #0a0a0a
-
-### スクリーンリーダーテスト
-- [ ] スクリーンリーダーで各セクションを確認
-  - macOS: VoiceOver (Cmd + F5)
-  - Windows: NVDA または JAWS
-  - 確認項目:
-    - すべてのコンテンツが読み上げられるか
-    - ナビゲーションが理解しやすいか
-    - リンクの目的が明確か
-
-### キーボードナビゲーションテスト
-- [ ] Tab キーですべてのリンクとボタンに移動できるか確認
-- [ ] Enter / Space キーですべてのボタンが動作するか確認
-- [ ] ハンバーガーメニューがキーボードで操作できるか確認
-- [ ] スムーススクロールがキーボードで動作するか確認
-
-### モバイルデバイステスト
-- [ ] iPhone / Android での表示確認
-- [ ] タッチターゲットのサイズ（最小44x44px推奨）
-- [ ] ズーム機能が正常に動作するか
-
-### リンクとボタン
-- [ ] すべてのリンクに意味のあるテキストがあるか確認
-  - ❌ 悪い例: "こちら"、"クリック"
-  - ✅ 良い例: "プロジェクトを見る"、"GitHubリポジトリ"
-- [ ] 外部リンクに適切な属性が設定されているか確認
-  - `target="_blank"` と `rel="noopener noreferrer"` のセット
-
-## 推奨テストツール
-
-### ブラウザ拡張機能
-- **axe DevTools** - 自動アクセシビリティテスト
-  - [Chrome](https://chrome.google.com/webstore/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd)
-  - [Firefox](https://addons.mozilla.org/en-US/firefox/addon/axe-devtools/)
-
-- **WAVE** - WebAIM のアクセシビリティ評価ツール
-  - [Chrome/Firefox](https://wave.webaim.org/extension/)
-
-### オンラインツール
-- [Lighthouse](https://developers.google.com/web/tools/lighthouse) - Chrome DevTools に組み込み
-- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
-- [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
-
-## 次のステップ
-
-1. 上記のチェックリストを順番に確認
-2. 問題が見つかった場合は GitHub Issue を作成
-3. 定期的にアクセシビリティテストを実施（新機能追加時など）
-
-## 参考リンク
-
-- [WCAG 2.1 ガイドライン](https://www.w3.org/WAI/WCAG21/quickref/)
-- [MDN Accessibility](https://developer.mozilla.org/ja/docs/Web/Accessibility)
-- [a11y Project Checklist](https://www.a11yproject.com/checklist/)
+参考にした操作パターンは [W3Cのナビゲーション例](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)。

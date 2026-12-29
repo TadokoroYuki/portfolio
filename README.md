@@ -1,155 +1,69 @@
-# Portfolio
+# Yuki Tadokoro · Portfolio
 
-My personal portfolio website built with Next.js and TypeScript.
+田所 佑基のポートフォリオです。日英どちらからでも、担当した変更と公開されたコードを一緒に確認できます。
 
-## Tech Stack
+A Japanese and English portfolio of selected engineering work. Each case study explains the problem, the change and how it was checked. The skill map links to specific contributions and keeps proficiency ratings separate.
 
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Deployment**: Vercel (recommended)
+[日本語](https://tdkryk-portfolio.vercel.app/ja) · [English](https://tdkryk-portfolio.vercel.app/en) · [GitHub](https://github.com/TadokoroYuki)
 
-## Features
+## デザイン
 
-- ✨ Responsive design (mobile, tablet, desktop)
-- 🌙 Dark mode support
-- ♿ Accessibility optimized
-- 🚀 Performance optimized
-- 📱 Mobile-first approach
-- 🎨 Modern UI with Tailwind CSS
+名前と短い自己紹介の横に、富士山と白鳥の線画を添えました。実績一覧から事例を開いたり、PR番号を選んでコードの変更を確認したりできます。色、書体、画面幅ごとの配置は [画面設計](docs/DESIGN_SPEC.md) にまとめています。
 
-## Project Structure
+## 掲載内容
 
-```
-portfolio/
-├── app/                  # Next.js App Router
-│   ├── components/      # React components
-│   ├── globals.css      # Global styles
-│   ├── layout.tsx       # Root layout
-│   └── page.tsx         # Home page
-├── docs/                # Documentation
-│   ├── ACCESSIBILITY_CHECKLIST.md
-│   ├── DEPLOYMENT_GUIDE.md
-│   └── PERFORMANCE_SEO_GUIDE.md
-└── public/              # Static assets
+| 事例 | 担当範囲 | 公開された変更 |
+| --- | --- | --- |
+| Obsidian Git | モバイルのバイナリ書き込みで対象範囲のバイトだけを渡す修正 | [PR #1090](https://github.com/Vinzent03/obsidian-git/pull/1090) |
+| MDN Web Docs | 指定した名前がないときの `getAll()` の返値を日本語版に追記 | [PR #40976](https://github.com/mdn/translated-content/pull/40976) |
+| Mealance | チーム開発でのOpenAPIと型生成、Goの入力検証、保存後の読み直しを含むE2E | [PR #9](https://github.com/TadokoroYuki/konbini-navi/pull/9) · [#11](https://github.com/TadokoroYuki/konbini-navi/pull/11) · [#125](https://github.com/TadokoroYuki/konbini-navi/pull/125) |
+
+各事例の操作例はブラウザ内で完結します。外部サービスの認証やデータベースは不要です。
+
+## Local development
+
+CIと同じNode.js 24とnpmを使います。初回の表示に環境変数やAPIキーは不要です。
+
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-## Getting Started
+[ローカルの日本語版](http://127.0.0.1:3000/ja) と [English version](http://127.0.0.1:3000/en) を開きます。`/` は `/ja` に転送されます。
 
-### Prerequisites
+| ローカルの確認先 | 確認する内容 |
+| --- | --- |
+| `/ja#projects` · `/en#projects` | 事例から詳細と一次資料へ移動 |
+| `/ja#now` | 公開された変更を日付順に表示 |
+| `/en?evidence=public#skills-frontend` | 公開実績に絞った状態で分野を開き、言語を切り替える |
+| `/ja/work/mdn#demo` | パラメーターなし、空文字、複数の値の違いを試す |
+| `/en/work/mealance#references` | 役割ごとの公開PRとマージ日を確認 |
 
-- Node.js 18+ and npm
+## Checks
 
-### Installation
+開発サーバーを停止してから実行します。`npm run test:e2e` はビルド済みのサイトを `127.0.0.1:48172` に起動し、終了時に停止します。
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/TadokoroYuki/portfolio.git
-   cd portfolio
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-### Build for Production
-
-```bash
+```sh
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
 npm run build
-npm run start
+npx playwright install chromium webkit
+npm run test:e2e
 ```
+
+Linuxでブラウザのシステム依存も必要な場合は `npx playwright install --with-deps chromium webkit` を使います。インストール済みのGoogle Chromeを使う場合は `PLAYWRIGHT_USE_CHROME=1 npm run test:e2e` とします。WebKitは別途必要です。
+
+本番用ビルドを手元で見るには `npm run start -- --hostname 127.0.0.1` を実行します。URLの基準は [設定ガイド](docs/DEPLOYMENT_GUIDE.md) を参照してください。
+
+## 更新する場所
+
+- [実績・出典](app/data/evidence.ts) に公開URL、GitHubのUTC日付、案件と担当箇所の対応をまとめています。
+- [スキルマップ](app/data/skill-map.ts) で分野、項目、根拠の状態、更新日を管理します。公開できる変更だけを `publicWork` にします。
+- [日本語](app/i18n/dictionaries/ja.ts) と [English](app/i18n/dictionaries/en.ts) は同じIDの辞書です。出典の追加や翻訳の欠落は型とテストで検出します。
+- [更新手順](docs/TODO_MANUAL.md) に、根拠と掲載可否の確認、リンク、画像の点検手順をまとめています。
 
 ## Documentation
 
-### For Users
-
-- **[Deployment Guide](./docs/DEPLOYMENT_GUIDE.md)** - How to deploy your portfolio (Vercel, Netlify, GitHub Pages)
-- **[Accessibility Checklist](./docs/ACCESSIBILITY_CHECKLIST.md)** - Accessibility testing and improvements
-- **[Performance & SEO Guide](./docs/PERFORMANCE_SEO_GUIDE.md)** - Optimize performance and SEO
-
-### Key Documentation Sections
-
-1. **Deployment Options**
-   - Vercel (recommended for Next.js)
-   - Netlify
-   - GitHub Pages
-   - Custom domain setup
-
-2. **Accessibility**
-   - Keyboard navigation
-   - Screen reader support
-   - Color contrast
-   - ARIA labels
-
-3. **Performance Optimization**
-   - Image optimization
-   - Lazy loading
-   - Code splitting
-   - Bundle size optimization
-
-4. **SEO**
-   - Meta tags
-   - Open Graph
-   - Sitemap
-   - robots.txt
-
-## Customization
-
-### Update Personal Information
-
-1. **Hero, About, Projects, and Contact**: Edit both locale dictionaries, `app/i18n/dictionaries/ja.ts` and `app/i18n/dictionaries/en.ts`.
-2. **Skill Map**: Keep evidence URLs and assessment states in `app/data/skill-map.ts`. Edit topic labels and explanations in both locale dictionaries. Only use `publicWork` for attributable public evidence and update the date when the map changes.
-3. **Roadmap**: The map links to the original roadmap.sh API Design track. It does not mirror account progress, republish roadmap content, or certify proficiency. Leave internal tasks, links, and time estimates out of the public map.
-
-### Add Images
-
-1. Place images in `public/images/`
-2. Update components to use Next.js Image component
-3. Follow the [Performance & SEO Guide](./docs/PERFORMANCE_SEO_GUIDE.md) for optimization
-
-### Customize Styling
-
-- **Colors**: Edit `app/globals.css` CSS variables
-- **Typography**: Update Tailwind classes in components
-- **Dark Mode**: Modify dark mode classes (prefixed with `dark:`)
-
-## Deployment
-
-The easiest way to deploy is using [Vercel](https://vercel.com):
-
-1. Push your code to GitHub
-2. Import your repository to Vercel
-3. Deploy automatically
-
-For detailed instructions, see the [Deployment Guide](./docs/DEPLOYMENT_GUIDE.md).
-
-## Future Plans
-
-- 🔧 Add Go backend for contact form
-- 📝 Add blog functionality with Go API
-- 📊 Add analytics integration
-
-## Contributing
-
-This is a personal portfolio project, but suggestions and feedback are welcome!
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## Contact
-
-- GitHub: [@TadokoroYuki](https://github.com/TadokoroYuki)
-- Email: your.email@example.com
-
----
-
-Built with ❤️ using Next.js and TypeScript
+[要件](docs/REQUIREMENTS.md) · [画面設計](docs/DESIGN_SPEC.md) · [構成](docs/ARCHITECTURE.md) · [コンポーネント](docs/COMPONENTS.md) · [技術選定](docs/TECH_STACK.md) · [アクセシビリティ](docs/ACCESSIBILITY_CHECKLIST.md) · [表示速度とSEO](docs/PERFORMANCE_SEO_GUIDE.md) · [参考資料](docs/REFERENCE.md)

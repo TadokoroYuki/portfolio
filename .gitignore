@@ -40,6 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# sitemap (generated at build time)
-public/sitemap*.xml
-public/robots.txt
+# Browser test output
+/playwright-report/
+/test-results/
