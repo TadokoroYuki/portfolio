@@ -1,6 +1,6 @@
 # 技術構成
 
-実際のバージョンは [package.json](../package.json) と [package-lock.json](../package-lock.json) で確認する。CIとローカル検証の基準はNode.js 24、パッケージ管理はnpm。
+依存関係は [package.json](../package.json) と [package-lock.json](../package-lock.json) で管理する。ローカル検証はNode.js 24とnpmを使用する。[GitHub ActionsのCI](../.github/workflows/ci.yml) はNode.js 20でESLint、整形、ビルドを確認する。
 
 | 用途 | 採用しているもの | 選定理由 |
 | --- | --- | --- |

@@ -22,7 +22,7 @@ A Japanese and English portfolio of selected engineering work. Each case study e
 
 ## Local development
 
-CIと同じNode.js 24とnpmを使います。初回の表示に環境変数やAPIキーは不要です。
+ローカルではNode.js 24とnpmを使います。初回の表示に環境変数やAPIキーは不要です。
 
 ```sh
 npm ci
@@ -41,7 +41,9 @@ npm run dev -- --hostname 127.0.0.1
 
 ## Checks
 
-開発サーバーを停止してから実行します。`npm run test:e2e` はビルド済みのサイトを `127.0.0.1:48172` に起動し、終了時に停止します。
+[GitHub ActionsのCI](.github/workflows/ci.yml) はNode.js 20でESLint、整形、ビルドを確認します。型チェック、単体テスト、ブラウザテストを含む一連の検査は、開発サーバーを停止してから手元で実行してください。
+
+`npm test` では公開実績の出典、日英のデータ、操作例、文書内のリンクを検査します。`npm run test:e2e` はビルド済みのサイトを `127.0.0.1:48172` に起動し、PC・スマホでの操作や言語切替、アクセシビリティを検査してからサーバーを停止します。
 
 ```sh
 npm run lint
