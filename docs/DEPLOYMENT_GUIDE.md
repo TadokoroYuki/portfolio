@@ -1,6 +1,6 @@
 # 本番用ビルドとURL設定
 
-[GitHub ActionsのCI](../.github/workflows/ci.yml) はESLint、整形、ビルドを確認する。VercelのGitHub連携は別に動作し、`main` へのマージで本番デプロイが始まる。マージ前に、下記のテストと掲載内容の確認を済ませる。
+[GitHub ActionsのCI](../.github/workflows/ci.yml) はESLint、整形、型チェック、単体テスト、ビルド、ブラウザテストを実行する。VercelのGitHub連携は別に動作し、`main` へのマージで本番デプロイが始まる。マージ前に、PRのCI結果と掲載内容を確認する。
 
 ## ローカルで本番用ビルドを確認する
 
