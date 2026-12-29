@@ -377,12 +377,20 @@ for (const locale of locales) {
         const card = page.locator('.project-card').nth(index);
         await expect(card.locator('a')).toHaveCount(2);
         for (const selector of ['.project-art', '.read-case']) {
-          const rect = await card.locator(selector).evaluate((el) => {
-            el.scrollIntoView({ block: 'center' });
-            const { x, y, width, height } = el.getBoundingClientRect();
-            return { x: x + width / 2, y: y + height / 2 };
+          // The previous fragment can still be scrolling. Let Playwright wait for
+          // the card to settle and click the actual artwork or arrow within it.
+          const target = card.locator(selector);
+          await expect(target).toBeVisible();
+          const position = await target.evaluate((part) => {
+            const el = part.closest('article')!;
+            const box = el.getBoundingClientRect();
+            const hit = part.getBoundingClientRect();
+            return {
+              x: hit.left - box.left - el.clientLeft + hit.width / 2,
+              y: hit.top - box.top - el.clientTop + hit.height / 2,
+            };
           });
-          await page.mouse.click(rect.x, rect.y);
+          await card.click({ position });
           await expect(page).toHaveURL(pagePath(locale, id));
           if (selector === '.read-case') {
             await page.locator('.next-case').click();
