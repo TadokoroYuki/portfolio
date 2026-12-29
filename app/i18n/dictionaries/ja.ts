@@ -2,317 +2,235 @@ import type { Dictionary } from '../types';
 
 export const ja: Dictionary = {
   meta: {
-    title: 'Portfolio | Yuki Tadokoro',
+    title: '田所 佑基 | フロントエンドエンジニア',
     description:
-      'Next.js / TypeScript を軸にライブ配信プラットフォームの機能開発に携わるフロントエンドエンジニア。AI エージェントを活用した高速な開発とプロダクト志向が持ち味です。',
-    ogTitle: 'Portfolio | Yuki Tadokoro',
-    ogDescription:
-      'Next.js / TypeScript を軸に開発するフロントエンドエンジニア。AI エージェント活用とプロダクト志向が持ち味。',
-    keywords: [
-      'portfolio',
-      'frontend engineer',
-      'Next.js',
-      'React',
-      'TypeScript',
-      'AI-driven development',
-      'フロントエンド',
-      'エンジニア',
-    ],
+      '田所佑基のポートフォリオ。Next.js・TypeScriptを軸にWebの画面とAPIを開発しています。Obsidian Gitの不具合修正、日本語版MDNへの貢献、食事記録アプリMealanceでの担当を、公開PRとともに紹介します。',
   },
   nav: {
-    ariaLabel: 'メインナビゲーション',
-    logo: 'YT / Portfolio',
-    items: [
-      { id: 'home', label: 'Home' },
-      { id: 'projects', label: 'Work' },
-      { id: 'about', label: 'About' },
-      { id: 'skills', label: 'スキルマップ' },
-      { id: 'contact', label: 'Contact' },
-    ],
-    toggleMenu: 'メニューを開閉',
-    languageLabel: '言語切替',
-    themeToggle: {
-      label: 'テーマ切り替え',
-      toLight: 'ライトモードに切り替え',
-      toDark: 'ダークモードに切り替え',
+    label: 'メインナビゲーション',
+    home: 'Yuki Tadokoro ホーム',
+    items: { projects: '実績', about: '自己紹介', skills: 'スキル', contact: '連絡先' },
+    open: 'メニューを開く',
+    close: 'メニューを閉じる',
+    language: '表示言語',
+    theme: {
+      label: 'テーマ切替',
+      toLight: 'ライトモードに切り替える',
+      toDark: 'ダークモードに切り替える',
     },
   },
   hero: {
-    eyebrow: 'TOKYO · FRONTEND / PRODUCT ENGINEER',
-    headline: ['つくって、試して、', '届ける。'],
-    role: '田所 佑基 — Frontend Engineer',
-    description: [
-      'Next.js / TypeScript を軸に、課金・リアルタイム通信を含むライブ配信サービスの機能開発に取り組んでいます。',
-      '課題を調べ、設計し、実装と検証まで進めることが得意です。',
-    ],
-    primaryCta: '実績を見る',
-    secondaryCta: 'GitHub',
-    skillMapCta: 'スキルマップを見る',
-    proofLabel: '実績で見る',
-    proofs: [
-      { value: '実務', label: 'ライブ配信サービスの機能開発' },
-      { value: 'Merged', label: '公開 OSS への修正 PR' },
-      { value: 'Production', label: 'チーム開発アプリを AWS へ' },
-    ],
-    routeLabel: 'DEVELOPMENT ROUTE',
-    routeSteps: [
-      {
-        code: '01',
-        title: '課題をつかむ',
-        description: '利用状況と背景を調べ、解くべき問題を絞る。',
+    name: '田所 佑基',
+    role: 'フロントエンドエンジニア',
+    intro:
+      'React と TypeScript で Web アプリを作っています。\nObsidian Git のバグを直し、日本語版 MDN にも加筆しました。',
+    work: '実績を見る',
+    scene: '富士山を背に、湖を泳ぐ一羽の白鳥。',
+  },
+  headings: { projects: '主な実績', about: '自己紹介', skills: 'スキルマップ', contact: '連絡先' },
+  work: {
+    cases: {
+      'obsidian-git': {
+        category: 'OSS・不具合修正',
+        summary:
+          'スマホで clone や fetch が失敗する不具合を直しました。修正は 2.38.4 に含まれています。',
+        heading: '必要なバイトだけをファイルに書き込む',
+        context:
+          'Obsidian Git はノートの変更をGitで管理するプラグインです。モバイルでリポジトリを取得すると、データの破損を示すエラーで止まることがありました。',
+        change:
+          'Gitライブラリから渡されるデータが、大きなバッファの一部分だけを指す場合があります。書き込み前に開始位置と長さを確認し、対象範囲にぴったり合う ArrayBuffer を渡すよう、アダプターを変更しました。',
+        result:
+          '書き込んだデータの長さをローカルで検証し、モバイル実機でも clone と fetch の動作を確認できました。修正はマージされ、2.38.4の変更履歴に掲載されています。',
+        published: '2.38.4 の変更履歴',
       },
-      {
-        code: '02',
-        title: '動く形にする',
-        description: 'UI からデータ設計まで、必要な範囲をつなぐ。',
+      mdn: {
+        category: 'OSS・日本語ドキュメント',
+        summary: 'URLSearchParams.getAll() が空配列を返す条件を日本語版に追記しました。',
+        heading: 'getAll() が空配列を返す条件を明記',
+        context:
+          'URLSearchParams.getAll() は、指定した名前に対応する値をすべて取得します。日本語版の返値欄には、該当する名前が一つもない場合の説明がありませんでした。',
+        change:
+          'URL Standard と Web Platform Tests を参照し、該当する名前がない場合は空配列を返すことを返値欄に書き加えました。',
+        result:
+          '日本語ドキュメントへの修正がマージされ、公開ページに反映されました。値が空文字のパラメーターがある場合との違いは、下の例で試せます。',
+        published: '日本語版MDNの返値欄',
       },
-      {
-        code: '03',
-        title: '検証して届ける',
-        description: 'テストと QA を通し、使われる状態まで進める。',
+      mealance: {
+        category: 'チーム開発',
+        summary:
+          '食事記録アプリで API の設計と Go の入力検証を担当し、保存した食事を読み出すテストを書きました。',
+        heading: '食事記録を支えるAPIの設計とテスト',
+        context:
+          'Mealance（リポジトリ名 konbini-navi）は、チームで開発したコンビニ食品の食事記録アプリです。商品を選んで食事を登録し、履歴や栄養バランスを確認できます。',
+        change:
+          'OpenAPI 3.0でAPIの仕様を記述し、TypeScriptの型を生成できるようにしました。Goの記録処理では、JSONの読み取り、必須項目、食事区分の確認を商品照会の前に行います。',
+        result:
+          '登録後の記録をAPIで読み直すテストと、履歴画面で確認するテストをPlaywrightで追加しました。ほかにも、画面によって「今日」の日付がずれる原因を調べ、端末の現地日付に統一しました。',
+        published: 'チームのリポジトリ',
       },
-    ],
+    },
+    details: '事例を読む',
+    all: '実績一覧に戻る',
+    context: '背景',
+    change: '担当した変更',
+    result: '確認したこと',
+    references: '公開された変更',
+    sources: {
+      binary: 'モバイルのバイナリ書き込み',
+      getAll: '日本語版MDNの返値の説明',
+      contract: 'OpenAPI仕様とTypeScript型生成',
+      handlers: 'Goのリクエスト処理と入力検証',
+      localDate: '画面間の日付のずれを修正',
+      e2e: 'APIゲートウェイとE2Eテスト',
+      guide: '構成図とローカルでの確認手順',
+      webDialog: 'Web版の削除確認ダイアログ',
+      fonts: 'Expo Webのフォント配置',
+      locales: 'ポートフォリオの日英対応',
+    },
+    merged: 'マージ',
+    committed: 'コミット',
+    demoTitle: '挙動を試す',
+    demoNote: '仕組みを説明するための例です。ブラウザ内で動作し、データは送信しません。',
+    staticDemo: '最初の例を表示しています。例を切り替えるには JavaScript を有効にしてください。',
+    demo: {
+      binary: {
+        input: '元のバッファ',
+        view: '書き込む範囲',
+        options: ['中央の4バイト', '先頭の2バイト', '全8バイト'],
+        output: '書き込むバイト列',
+        note: '選択した範囲だけを取り出すと、前後のバイトがファイルに混ざりません。',
+      },
+      mdn: {
+        input: 'クエリ文字列',
+        key: '取得する名前',
+        output: '返値',
+        note: 'tag は値が2つ、q は空文字が1つ。page という名前は存在しないため、空の配列になります。',
+      },
+      mealance: {
+        input: 'リクエストの例',
+        options: ['不明な食事区分', '商品IDなし', '壊れたJSON', '必須項目あり'],
+        output: 'ハンドラーの分岐',
+        valid: '入力チェックを通過し、商品を照会する段階へ進みます。',
+        invalid: '商品照会と保存の前に処理を終了します。',
+        note: '記録の作成処理のうち、リクエスト本文のチェックを再現しています。日付の形式や商品が存在するかどうかは判定しません。',
+      },
+    },
+    next: '次の事例',
   },
   about: {
-    sign: {
-      title: 'じこしょうかい',
-      subtitle: '自己紹介 · About',
-    },
-    lead: '技術の話だけで終わらず、使う人に届くところまで考えます。',
     paragraphs: [
-      'フリーランスのWebエンジニアとして、Next.js / TypeScript を使ったライブ配信サービスの開発に携わっています。UIからAPIまで、機能開発とQA・コードレビューに取り組んでいます。',
-      '分からないことを放置せず、実際のコードやデータを調べて形にするのが得意です。AI エージェントも日常的に使いますが、何を作るか、どう確かめるかは自分で判断します。',
+      'フリーランスで Web アプリを開発している田所佑基です。普段は React と Next.js で画面を作り、その裏で動く API の設計やテストも担当しています。',
+      'Mealance で食事を記録しても、履歴に出てこないことがありました。原因を追うと、ある画面では UTC で、別の画面では端末の時刻で「今日」を決めていました。そこで、4つの画面で同じ関数を使い、端末の日付にそろえました。',
     ],
-    focus: {
-      updatedOn: '2026-11-25',
-      heading: 'いま取り組んでいること',
-      items: [
-        {
-          title: 'API 設計の理解を見える形に',
-          description: 'どこまで説明できるかを整理し、公開できるコードやテストにつなげています。',
-        },
-        {
-          title: '使っている OSS を読む',
-          description: '身近な道具の実装を読み、改善できるところがあれば、小さい変更から試します。',
-        },
-      ],
-      skillMapLink: '現在地をスキルマップで見る',
-    },
-    principlesHeading: '開発で大切にしていること',
-    principles: [
-      {
-        title: '分からないまま進めない',
-        description: '仕様、コード、利用状況を確認し、推測と事実を分けて考えます。',
-      },
-      {
-        title: '小さく作って確かめる',
-        description: '動くものを早めに出し、テストとフィードバックで精度を上げます。',
-      },
-      {
-        title: 'チームに残る形にする',
-        description: 'レビューしやすい変更と、次の人が追える記録を意識します。',
-      },
-    ],
-    timelineHeading: '経歴',
-    timelineMoreLabel: 'これまでの経歴をすべて見る',
-    timeline: [
-      {
-        year: '2026 - 現在',
-        title: 'ライブ配信サービスのWebエンジニア',
-        description:
-          'Next.js / TypeScript による機能開発を担当。課金機能（リクエストメニュー）、マイリスト、ダークモード対応などを実装し、QA・コードレビューにも参加。リアルタイム通信（Socket.IO / AppSync）を実務で経験。',
-        type: 'work',
-      },
-      {
-        year: '2026',
-        title: 'ハッカソン参加・OSS コントリビューション開始',
-        description:
-          'Progate Hackathon 2026 にチームで参加し konbini-navi を開発、AWS へ本番デプロイ。Obsidian Git プラグインへのバグ修正 PR がマージされ OSS 活動を開始。',
-        type: 'work',
-      },
-      {
-        year: '2025 - 2026',
-        title: 'プログラミング教育サービス 長期インターン',
-        description:
-          'Web 開発ブートキャンプの運営に参画。受講生のコードレビュー、メンタリング、運営ナレッジの構築を担当し、教育とレビューの経験を積む。',
-        type: 'work',
-      },
-      {
-        year: '2023',
-        title: 'Web 開発の学習開始',
-        description:
-          'React、Next.js、TypeScript などモダンなフロントエンド技術の習得を開始。個人開発と実務インターンを通じて実践的にスキルを拡張。',
-        type: 'education',
-      },
-      {
-        year: '2021',
-        title: '東京電機大学 入学',
-        description:
-          'システムデザイン工学部にて情報システムを専攻。ソフトウェア工学・ネットワーク・データ工学を学ぶ。',
-        type: 'education',
-      },
-    ],
-    badgeWork: '職歴',
-    badgeEducation: '学習',
-    interestsHeading: '興味のある分野',
-    interests: [
-      'LLM エージェント × 開発自動化',
-      'プロダクトエンジニアリング',
-      'リアルタイム通信・配信技術',
-      'UI/UX とアクセシビリティ',
-      'データ分析・確率モデリング',
-      'OSS 貢献',
-    ],
+    profile: 'GitHubプロフィール',
+    timeline: 'これまでの変更',
+    source: 'サイトのソースを見る',
   },
   skills: {
-    sign: {
-      title: 'すきる',
-      subtitle: 'スキルマップ · Skill Map',
-    },
-    updatedLabel: '更新',
-    trackTitle: 'API設計',
-    intro:
-      'roadmap.sh の API Design を分野選びの基準に、自分が何を説明できるか、どの実装を公開できるかを記録します。まずはこの4項目から。',
-    roadmapLabel: 'API Design ロードマップ',
-    statusLabels: {
-      publicWork: '公開実績あり',
-      nextCheck: '次に確かめる',
-      notAssessed: '未評価',
+    intro: '実際に書いたコードやドキュメントを分野別にまとめました。',
+    updated: '更新日',
+    roadmap: '参考　roadmap.sh / API Design',
+    status: { publicWork: '公開実績あり', nextCheck: '次に確かめる', notAssessed: '未評価' },
+    tracks: {
+      api: 'API設計',
+      frontend: 'フロントエンド',
+      testing: 'テスト・品質',
+      delivery: '開発環境・文書',
     },
     topics: {
-      documentingApis: {
-        title: 'APIと構成のドキュメント',
-        description:
-          'konbini-navi の構成図と起動手順を実装に合わせて更新し、Swagger UI や curl での確認手順を整理しました。',
-        proofLabel: 'マージ済みの PR #135',
+      httpContracts: {
+        title: 'API契約と型生成',
+        detail: 'MealanceでOpenAPI 3.0の仕様を定義し、TypeScriptの型を生成するコマンドを追加。',
       },
       requestValidation: {
-        title: '入力検証と責務の分離',
-        description:
-          '次は、パス・クエリの検証を入口で行い、不正な入力をユースケースに渡さないことを公開できる例とテストで示します。',
+        title: 'リクエスト本文の検証',
+        detail:
+          '食事の登録時にJSONの読み取り、必須項目、食事区分を確認。違反時は商品照会や保存の前に400を返す。',
       },
-      httpContracts: {
-        title: 'HTTPステータスとエラー設計',
-        description:
-          '入力の形式不正と対象データが存在しない場合を区別し、レスポンスの契約を説明できるか確認します。',
+      errors: {
+        title: 'HTTPステータスの使い分け',
+        detail: '商品取得のGoハンドラーで、IDが空なら400、該当商品がなければ404を返す分岐を実装。',
+      },
+      documentingApis: {
+        title: 'APIの利用手順',
+        detail: '構成図を実装に合わせて更新し、Swagger UIやcurlを使った確認手順を整理。',
+      },
+      pathAndQuery: {
+        title: 'パスとクエリの検証',
+        detail: 'パスのIDや検索条件に不正な値を渡す例と、境界値のテストを確認する。',
       },
       pagination: {
         title: 'ページネーション',
-        description:
-          'オフセット方式とカーソル方式の違いを、一覧の更新や並び順を含む例で説明できるか確認します。',
+        detail: '一覧の途中にデータが増えた場合のカーソル方式とオフセット方式の違い。',
+      },
+      idempotency: {
+        title: '冪等性',
+        detail: '通信の再試行で同じ記録が二重に作られるのを防ぐ設計。',
+      },
+      localization: {
+        title: 'Next.jsの多言語対応',
+        detail: 'このサイトに日英のルート、型付き辞書、言語別のメタデータを追加。',
+      },
+      platform: {
+        title: 'Webとネイティブの差異',
+        detail: 'Mealanceの履歴を削除するとき、Webではブラウザの確認ダイアログを使うよう変更。',
+      },
+      dates: {
+        title: '日付とタイムゾーン',
+        detail: '4画面で重複していた日付処理をまとめ、端末の現地日付に統一。',
+      },
+      screenReaders: {
+        title: '読み上げの確認',
+        detail: '日英の見出しとナビゲーションをスクリーンリーダーでたどり、読み上げ順を確かめる。',
+      },
+      endToEnd: {
+        title: 'PlaywrightによるE2Eテスト',
+        detail: '食事記録の保存、履歴画面での表示、APIでの再取得を確かめるテストを追加。',
+      },
+      binary: {
+        title: '不具合の再現と切り分け',
+        detail: 'Obsidian Gitでバイト範囲を確認し、モバイル実機でcloneとfetchを再確認。',
+      },
+      invalidRequests: {
+        title: '入力エラーのテスト',
+        detail:
+          '不正なJSONや未知の食事区分で、400を返し、照会や保存をしないことをテストで確かめる。',
+      },
+      load: { title: '負荷テスト', detail: '同時リクエスト数と応答時間の変化を追える計測例。' },
+      docs: {
+        title: '技術文書の改善',
+        detail: '仕様とテストを参照し、getAll() が空配列を返す条件を日本語版MDNに追記。',
+      },
+      assets: {
+        title: 'Webビルドの修正',
+        detail:
+          'Expo Web出力のアイコンフォントを短いパスに移し、JavaScriptの参照先も書き換える処理を追加。',
+      },
+      gateway: {
+        title: 'ローカルのAPIゲートウェイ',
+        detail:
+          '開発用のDocker Composeにnginxを加え、複数のサービスを一つの入口から呼び出せるようにした。',
+      },
+      rollback: {
+        title: 'リリースの切り戻し',
+        detail: '障害時に以前のバージョンへ戻し、復旧を確認する手順。',
       },
     },
-    readingNote:
-      '「公開実績あり」は、その項目の根拠を読めるという意味です。roadmap.sh の修了率や第三者による認定ではなく、「未評価」は理解していないという意味でもありません。',
-  },
-  projects: {
-    sign: {
-      title: 'せいさくぶつ',
-      subtitle: '制作物 · Projects',
-    },
-    intro: '実務、チーム開発、個人研究から、課題と担当範囲が伝わるものを先にまとめました。',
-    featuredLabel: 'SELECTED WORK',
-    moreLabel: 'その他の制作・取り組みを見る',
-    privateLabel: '実務・詳細非公開',
-    codeLabel: 'Code',
-    demoLabel: 'Demo',
-    codeAria: '{title}のソースコード（GitHub）',
-    demoAria: '{title}のデモを見る',
-    items: [
-      {
-        title: 'ライブ配信プラットフォームの機能開発（実務）',
-        category: 'PROFESSIONAL',
-        year: '2026 — NOW',
-        description:
-          'ライブ配信サービスで課金導線やリアルタイム UI、継続利用につながる機能の開発を担当。UIからAPIまで手を入れ、QAとコードレビューにも参加しています。',
-        outcome: '課金導線・リアルタイム UI・継続利用機能を実装',
-        technologies: ['Next.js', 'TypeScript', 'Socket.IO', 'AWS AppSync', 'DynamoDB'],
-        featured: true,
-        private: true,
-      },
-      {
-        title: 'konbini-navi',
-        category: 'TEAM PROJECT',
-        year: '2026',
-        description:
-          'コンビニでの購買記録とレコメンドを行うチーム開発アプリ。利用者向けは Expo、管理画面は Next.js、バックエンドは Go / PostgreSQL。構成のドキュメント整備と、AWS Amplify 向けの Expo Web ビルド修正を担当しました。',
-        outcome: 'アーキテクチャの文書化と Expo Web のビルド修正を担当',
-        technologies: ['Expo', 'Next.js（管理画面）', 'Go', 'PostgreSQL', 'AWS'],
-        featured: true,
-        githubUrl: 'https://github.com/TadokoroYuki/konbini-navi',
-      },
-      {
-        title: 'Expectation Watcher',
-        category: 'PERSONAL PROJECT',
-        year: '2026',
-        description:
-          '公営競技の払戻プールとキャリーオーバーを公式公開データから収集し、期待値がプラスになる条件を監視する個人開発ダッシュボード。文字コードの異なる複数ソースのスクレイパー、期待値計算エンジン、SQLite による時系列スナップショット、テストスイートを実装。',
-        outcome: '公式データ収集から期待値判定・テストまで一貫実装',
-        technologies: ['Next.js', 'TypeScript', 'SQLite', 'Cheerio', 'Vitest'],
-        featured: true,
-      },
-      {
-        title: 'Race Quant Models',
-        category: 'RESEARCH',
-        year: '2026',
-        description:
-          '公営競技の着順確率を予測する Python 製の確率モデル群。softmax 回帰・温度スケーリングによる確率キャリブレーション・Sinkhorn 正規化を実装し、log loss / Brier score / ECE で評価。オッズと組み合わせた期待値バックテストまでを一貫して構築。',
-        outcome: '予測だけでなく確率評価と期待値検証まで構築',
-        technologies: ['Python', '機械学習', '確率モデリング'],
-      },
-      {
-        title: 'OSS コントリビューション',
-        category: 'OPEN SOURCE',
-        year: '2026',
-        description:
-          'Obsidian の Git プラグインに、モバイル環境でのバイナリファイル書き込みを修正するパッチを送りマージされた。自分が日常的に使う OSS の不具合を特定し、修正・テスト・PR まで完結。',
-        outcome: '公開 OSS に修正 PR がマージ',
-        technologies: ['TypeScript', 'Obsidian Plugin', 'Git'],
-        githubUrl: 'https://github.com/Vinzent03/obsidian-git/pull/1090',
-      },
-      {
-        title: 'Portfolio Website',
-        category: 'THIS SITE',
-        year: '2026',
-        description:
-          'このサイト。App Router によるファイルベースルーティング、レスポンシブデザイン、ダークモード対応、キーボード操作を考慮したアクセシビリティ対応、SEO 最適化を実装。パフォーマンスと UX を重視した設計。',
-        outcome: '多言語・アクセシビリティ・表示速度を継続改善',
-        technologies: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-        githubUrl: 'https://github.com/TadokoroYuki/portfolio',
-      },
-    ],
+    evidenceOnly: '公開実績がある項目に絞る',
+    proofCount: '根拠あり {count}項目',
+    note: '習熟度の点数は付けていません。「未評価」は、経験の有無をまだ確認していない項目です。',
   },
   contact: {
-    sign: {
-      title: 'れんらくさき',
-      subtitle: '連絡先 · Contact',
-    },
-    eyebrow: 'NEXT STOP',
-    headline: '一緒につくれることがあれば、話しましょう。',
-    responseNote: '相談ベースのご連絡でも大丈夫です。',
-    links: [
-      {
-        name: 'GitHub',
-        url: 'https://github.com/TadokoroYuki',
-        label: '@TadokoroYuki',
-      },
-      {
-        name: 'Email',
-        url: 'mailto:tdkryk@icloud.com',
-        label: 'tdkryk@icloud.com',
-      },
-    ],
-    message: [
-      'フロントエンド開発、プロダクト改善、AI を使った開発フローについて、',
-      'まずは GitHub やメールから気軽にご連絡ください。',
-    ],
+    text: '開発のご相談や、実績についてのご質問はメールでどうぞ。',
+    send: 'メールを作成',
+    copy: 'メールアドレスをコピー',
+    copied: 'コピーしました',
+    copyError: 'コピーできませんでした。表示中のメールアドレスを選択してコピーしてください。',
   },
-  footer: {
-    endOfLine: '― 終点 ―',
-    copyright: '© 2026 Yuki Tadokoro',
-  },
-  a11y: {
-    skipLink: 'メインコンテンツへスキップ',
-    scrollToTop: 'ページトップへ戻る',
+  skip: '本文へスキップ',
+  back: 'ページ上部へ戻る',
+  notFound: {
+    title: 'ページが見つかりません',
+    text: 'アドレスをご確認いただくか、実績一覧からお探しください。',
   },
 };

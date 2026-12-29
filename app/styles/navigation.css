@@ -1,0 +1,235 @@
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: calc(0.75rem + var(--safe-top));
+  left: max(1rem, env(safe-area-inset-left));
+  transform: translateY(calc(-200% - var(--safe-top)));
+  padding: 0.65rem 1rem;
+  background: var(--accent);
+  color: #111c2b;
+  border: 2px solid #111c2b;
+  font-weight: 700;
+}
+.skip-link:focus {
+  transform: none;
+  transition: none;
+}
+.skip-link:focus-visible {
+  outline-color: #125ab0;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+/* Header */
+.site-header {
+  container-type: inline-size;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  padding-top: var(--safe-top);
+  background: var(--paper);
+  color: var(--ink);
+}
+.nav-bar,
+.brand,
+.nav-links,
+.nav-tools,
+.languages,
+.icon-button,
+.nav-links a,
+.languages a {
+  display: flex;
+  align-items: center;
+}
+.nav-bar {
+  height: var(--bar);
+  justify-content: space-between;
+  gap: clamp(1rem, 3.5vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  min-height: 44px;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+.brand img {
+  width: 3.75rem;
+  max-width: 66px;
+  height: auto;
+}
+.nav-links {
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+.nav-links:lang(ja) {
+  font-size: 0.9rem;
+}
+.nav-links a {
+  min-height: 44px;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  inset-inline: 0;
+  height: 1px;
+  background: transparent;
+}
+.nav-links a:is(:hover, [aria-current])::after {
+  background: var(--blue);
+}
+.nav-tools {
+  gap: 0.95rem;
+}
+.languages {
+  font-size: 0.83rem;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+.languages a {
+  min-height: 44px;
+  min-width: max(2.3em, 34px);
+  justify-content: center;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.languages a:hover,
+.languages [aria-current] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.languages [aria-current] {
+  font-weight: 700;
+}
+.languages a:first-child {
+  order: -1;
+}
+.languages::before {
+  content: '/';
+  font-weight: 400;
+  color: var(--strong-line);
+}
+.icon-button:hover {
+  background: var(--soft);
+}
+.nav-tools::before {
+  content: '';
+  width: 1px;
+  height: 1rem;
+  background: var(--line);
+}
+.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.theme-button {
+  order: 2;
+  margin-inline: -0.65rem -0.5rem;
+}
+.menu-button {
+  order: 3;
+}
+.menu-button,
+.mobile-nav {
+  display: none;
+}
+@media (max-width: 51.999rem) {
+  :root {
+    --bar: min(4rem, 76px);
+  }
+}
+@container (max-width: 51.999rem) {
+  .nav-bar {
+    gap: 0.25rem;
+  }
+  .brand img {
+    width: min(3rem, 50px);
+  }
+  .nav-tools {
+    gap: 0.2rem;
+    margin-right: -0.5rem;
+  }
+  .nav-tools::before {
+    display: none;
+  }
+  .theme-button {
+    margin: 0;
+  }
+  .menu-button {
+    display: flex;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-nav[data-open='true'] {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    box-shadow: 0 18px 20px -12px #13192622;
+    padding: 0.65rem var(--gutter) 1rem;
+    max-height: calc(100dvh - var(--offset));
+    gap: 0.15rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .nav-links a {
+    min-height: 48px;
+    padding: 0 0.75rem;
+    border-radius: 0.4rem;
+  }
+  .nav-links a[aria-current] {
+    background: var(--soft);
+  }
+  .nav-links a::after {
+    width: 4px;
+    top: 0.8rem;
+    bottom: 0.8rem;
+    height: auto;
+  }
+}
+@container (max-width: 21rem) {
+  .nav-tools {
+    gap: 0;
+  }
+}
+@media (scripting: none) {
+  html {
+    scroll-padding-top: 0;
+  }
+  .site-header {
+    position: static;
+  }
+  .theme-button,
+  .menu-button,
+  .copy-email,
+  .demo .demo-note,
+  .choices input,
+  .choices label:has(input:not(:checked)) {
+    display: none;
+  }
+  .demo .choices label {
+    cursor: text;
+  }
+  .nav-bar {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    order: 4;
+  }
+}
+.nav-links a:hover,
+.nav-links [aria-current] {
+  color: var(--blue);
+}
