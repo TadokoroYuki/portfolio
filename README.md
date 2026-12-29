@@ -41,7 +41,7 @@ npm run dev -- --hostname 127.0.0.1
 
 ## Checks
 
-[GitHub ActionsのCI](.github/workflows/ci.yml) はNode.js 20でESLint、整形、ビルドを確認します。型チェック、単体テスト、ブラウザテストを含む一連の検査は、開発サーバーを停止してから手元で実行してください。
+[GitHub ActionsのCI](.github/workflows/ci.yml) は、`main` 向けのPRと `main` へのpushで、Node.js 24を使ってESLint、整形、型チェック、単体テスト、ビルドの順に確認します。続いてChromiumとWebKitでビルド済みのサイトを検査します。手元で同じ検査を行うときは、開発サーバーを停止してから次のコマンドを実行してください。
 
 `npm test` では公開実績の出典、日英のデータ、操作例、文書内のリンクを検査します。`npm run test:e2e` はビルド済みのサイトを `127.0.0.1:48172` に起動し、PC・スマホでの操作や言語切替、アクセシビリティを検査してからサーバーを停止します。
 
