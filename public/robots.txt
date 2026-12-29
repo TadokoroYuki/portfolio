@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://tdkryk-portfolio.vercel.app
-
-# Sitemaps
-Sitemap: https://tdkryk-portfolio.vercel.app/sitemap.xml

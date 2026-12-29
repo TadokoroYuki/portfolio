@@ -64,3 +64,48 @@ export function MailIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function Arrow({
+  direction = 'right',
+}: {
+  direction?: 'up' | 'down' | 'right' | 'left' | 'external';
+}) {
+  const angles = { right: 0, down: 90, left: 180, up: -90, external: -45 };
+  return (
+    <svg
+      width="18"
+      height="18"
+      className="shrink-0"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M4 12h16m-7-7 7 7-7 7" transform={`rotate(${angles[direction]} 12 12)`} />
+    </svg>
+  );
+}
+
+export function PullRequestIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 20 20"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="5" cy="4" r="2.1" />
+      <circle cx="5" cy="16" r="2.1" />
+      <circle cx="15" cy="16" r="2.1" />
+      <path d="M5 6v8m0-8c0 5 10 2 10 8" />
+    </svg>
+  );
+}

@@ -1,13 +1,18 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+  poweredByHeader: false,
+  async headers() {
+    // Reuse the artwork and fonts across case studies and language changes.
+    // The filenames are stable, so updates should reach returning readers soon.
+    return ['/art/:name.svg', '/fonts/:name.woff', '/icon.svg'].map((source) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
+    }));
   },
-  experimental: {
-    optimizePackageImports: ['react-icons'],
+  async redirects() {
+    // Search engines may have cached the former next-sitemap index.
+    return [{ source: '/sitemap-0.xml', destination: '/sitemap.xml', permanent: true }];
   },
 };
 
